@@ -482,6 +482,7 @@ MonoBehaviour:
   - {fileID: 230066947484623952}
   - {fileID: 7380006477624272918}
   barrier: {fileID: 5210435651800018677}
+  arrow: {fileID: 0}
   audioSource: {fileID: 3811521251435972819}
   introductionSound: {fileID: 0}
   calculationSounds:
@@ -532,7 +533,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0

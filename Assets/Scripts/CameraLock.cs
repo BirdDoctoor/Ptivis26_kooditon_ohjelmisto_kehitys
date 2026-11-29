@@ -8,6 +8,7 @@ public class CameraLock : MonoBehaviour
     void Start()
     {
         fixedHeight = transform.position.y;
+        Camera.main.aspect = 16f / 9f;
     }
 
     void LateUpdate()

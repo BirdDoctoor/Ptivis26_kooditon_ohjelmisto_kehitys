@@ -82,13 +82,13 @@ public class Movement : MonoBehaviour
     }
     void UpdateAnimations()
     {
-        // Walking animation
+        // Running animation
         animator.SetBool("isRunning",
             Mathf.Abs(moveInputH) > 0.01f && isGrounded);
 
-        // Idle animation
+        // Idle animation (when not running and grounded)
         animator.SetBool("isIdle",
-            Mathf.Abs(moveInputH) < 0.01f && isGrounded);
+            !animator.GetBool("isRunning") && isGrounded);
 
         // Jumping animation
         animator.SetBool("isJumping",

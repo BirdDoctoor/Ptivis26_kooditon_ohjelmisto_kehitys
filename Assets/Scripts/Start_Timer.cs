@@ -4,12 +4,15 @@ using UnityEngine;
 
 public class Start_Timer : MonoBehaviour
 {
+    public GameObject barrirer;
     private void Awake()
     {
-        Time.timeScale = 0f;
+        Time.timeScale = 1f;
+        barrirer.SetActive(true);
     }
 
     public GameObject myObject;
+
 
     void Start()
     {
@@ -22,6 +25,6 @@ public class Start_Timer : MonoBehaviour
         yield return new WaitForSecondsRealtime(5f);
 
         myObject.SetActive(true);
-        Time.timeScale = 1f;
+        barrirer?.SetActive(false);
     }
 }

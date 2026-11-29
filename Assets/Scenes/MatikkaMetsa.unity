@@ -205,8 +205,8 @@ Transform:
   m_GameObject: {fileID: 11555884}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -38.39, y: 3, z: 1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: -38.4, y: 3, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -410,8 +410,8 @@ Transform:
   m_GameObject: {fileID: 137706900}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 38.40001, y: 3, z: 1}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 38.401, y: 3, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -1228,7 +1228,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 24bbea68869f52b41aca7f967aa34176, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -2507,7 +2507,7 @@ Transform:
   m_GameObject: {fileID: 2135708276}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 65, y: 2, z: 0}
+  m_LocalPosition: {x: 65, y: 100, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2518,6 +2518,10 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 892356348}
+  - {fileID: 1709441115}
+  - {fileID: 272001693}
+  - {fileID: 392628667}
+  - {fileID: 1907749214}
   - {fileID: 332166689}
   - {fileID: 474636496}
   - {fileID: 1503935295}
@@ -2534,8 +2538,4 @@ SceneRoots:
   - {fileID: 882242693}
   - {fileID: 1937240237}
   - {fileID: 2078148018}
-  - {fileID: 1709441115}
-  - {fileID: 272001693}
-  - {fileID: 392628667}
-  - {fileID: 1907749214}
   - {fileID: 2135708278}

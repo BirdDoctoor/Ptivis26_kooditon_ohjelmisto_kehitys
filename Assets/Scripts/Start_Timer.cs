@@ -22,7 +22,7 @@ public class Start_Timer : MonoBehaviour
 
     IEnumerator EnableAfterTime()
     {
-        yield return new WaitForSecondsRealtime(5f);
+        yield return new WaitForSecondsRealtime(4f);
 
         myObject.SetActive(true);
         barrirer?.SetActive(false);

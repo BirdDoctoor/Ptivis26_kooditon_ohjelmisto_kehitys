@@ -207,7 +207,7 @@ public class MathManager : MonoBehaviour
             questionActive = false;
             questionCompleted = true;
 
-            questionText.text = "CORRECT!";
+            questionText.text = "Oikein!";
             arrow.SetActive(true);
 
             // Play correct sound

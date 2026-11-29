@@ -9,6 +9,7 @@ public class MathManager : MonoBehaviour
     public TextMeshProUGUI questionText;
     public AnswerBlock[] answerBlocks;
     public GameObject barrier;
+    public GameObject arrow;
 
     [Header("Audio")]
     public AudioSource audioSource;
@@ -153,6 +154,7 @@ public class MathManager : MonoBehaviour
             if (i == correctBox)
             {
                 answer = correctAnswer;
+                
             }
             else
             {
@@ -206,6 +208,7 @@ public class MathManager : MonoBehaviour
             questionCompleted = true;
 
             questionText.text = "CORRECT!";
+            arrow.SetActive(true);
 
             // Play correct sound
             PlayRandomSound(correctSounds);

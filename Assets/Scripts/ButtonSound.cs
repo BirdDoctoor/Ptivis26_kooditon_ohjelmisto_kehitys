@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,11 +11,17 @@ public class ButtonSound : MonoBehaviour,
 
     public void OnPointerEnter(PointerEventData eventData)
     {
-        audioSource.PlayOneShot(hoverSound);
+        if (!audioSource.isPlaying)
+        {
+            audioSource.PlayOneShot(hoverSound);
+        }
     }
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        audioSource.PlayOneShot(clickSound);
+        if (!audioSource.isPlaying)
+        {
+            audioSource.PlayOneShot(clickSound);
+        }
     }
 }

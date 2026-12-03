@@ -22,6 +22,7 @@ public class MathManager : MonoBehaviour
     private int correctAnswer;
     private bool questionActive = true;
     private bool questionCompleted = false;
+    public GameObject exit;
 
     private AudioClip currentCalculationSound;
 
@@ -208,6 +209,7 @@ public class MathManager : MonoBehaviour
             questionCompleted = true;
 
             questionText.text = "Oikein!";
+            exit.SetActive(true);
             arrow.SetActive(true);
 
             // Play correct sound

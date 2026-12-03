@@ -3,6 +3,7 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 
 public class Clock_manager : MonoBehaviour
 {
@@ -16,6 +17,8 @@ public class Clock_manager : MonoBehaviour
     public AudioClip clip1;
     public AudioClip clip2;
 
+    public GameObject exit;
+
     // Correct-answer sounds (Clip 3, 4, 5, etc.)
     public AudioClip[] correctSounds;
 
@@ -27,6 +30,7 @@ public class Clock_manager : MonoBehaviour
     {
         public string time;
         public Sprite clockImage;
+        public string tarina;
     }
 
     public List<ClockAnswer> clockAnswers =
@@ -60,12 +64,14 @@ public class Clock_manager : MonoBehaviour
             Debug.LogError("Assign an AudioSource!");
             return;
         }
-
         StartCoroutine(StartGame());
     }
 
     IEnumerator StartGame()
     {
+        // Display the first question immediately
+        DisplayQuestionText();
+
         // Play startup clip 1
         if (clip1 != null)
         {
@@ -83,11 +89,12 @@ public class Clock_manager : MonoBehaviour
         GenerateQuestion();
     }
 
+
     void GenerateQuestion()
     {
         if (currentQuestionIndex >= questions.Length)
         {
-            questionText.text = "ALL QUESTIONS COMPLETED!";
+            questionText.text = "mm, (haukottelua) niin, olet aivan oikeassa, kello on jo yhdeksän, eli täydellinen nukkumaan meno aika. eskarissa oli ollut mukavaa ja huomenna leikit ja uusien asioiden oppiminen jatkuu jälleen. silmät alkavat painua kiinni ja pieni mursu vajosi suloisiin uniin.";
             questionActive = false;
 
             foreach (Clock_Anserw block in answerBlocks)
@@ -98,8 +105,7 @@ public class Clock_manager : MonoBehaviour
 
         string correctTime = questions[currentQuestionIndex];
 
-        questionText.text = "Kello on " + correctTime ;
-
+        // Find the correct clock
         ClockAnswer correctClock = clockAnswers.Find(
             x => x.time == correctTime
         );
@@ -110,6 +116,10 @@ public class Clock_manager : MonoBehaviour
             return;
         }
 
+        // DISPLAY THE QUESTION'S STORY TEXT
+        //questionText.text = "Kello on " + correctClock.tarina;
+        DisplayQuestionText();
+        // Find wrong answers
         List<ClockAnswer> wrongClocks = clockAnswers.FindAll(
             x => x.time != correctTime &&
                  x.clockImage != null &&
@@ -141,6 +151,7 @@ public class Clock_manager : MonoBehaviour
 
         questionActive = true;
     }
+
 
     public void CheckAnswer(bool isCorrect)
     {
@@ -175,11 +186,48 @@ public class Clock_manager : MonoBehaviour
 
     IEnumerator CorrectAnswerSequence()
     {
-        // Play the correct-answer sound for this question
-        if (currentQuestionIndex < correctSounds.Length)
-        {
-            AudioClip correctSound = correctSounds[currentQuestionIndex];
+        // Move to the next question
+        currentQuestionIndex++;
 
+        // Check if all questions are completed
+        // Check if all questions are completed
+        if (currentQuestionIndex >= questions.Length)
+        {
+            // Show completion text
+            questionText.text = "MM, (HAUKOTTELUA) NIIN, OLET AIVAN OIKEASSA, KELLO ON JO YHDEKSÄN, ELI TÄYDELLINEN NUKKUMAAN MENO AIKA. ESKARISSA OLI OLLUT MUKAVAA JA HUOMENNA LEIKIT JA UUSIEN ASIOIDEN OPPIMINEN JATKUU JÄLLEEN. SILMÄT ALKAVAT PAINUA KIINNI JA PIENI MURSU VAJOSI SULOISIIN UNIIN.";
+
+            // Hide both clocks immediately
+            foreach (Clock_Anserw block in answerBlocks)
+            {
+                block.gameObject.SetActive(false);
+            }
+
+            // Play final correct-answer sound
+            if (correctSounds != null &&
+                currentQuestionIndex - 1 < correctSounds.Length)
+            {
+                AudioClip lastSound = correctSounds[currentQuestionIndex - 1];
+
+                if (lastSound != null)
+                {
+                    audioSource.PlayOneShot(lastSound);
+                    yield return new WaitForSeconds(lastSound.length);
+                }
+            }
+
+            questionActive = false;
+            yield break;
+        }
+
+        // Display next question immediately
+        DisplayQuestionText();
+
+        // Play correct-answer sound
+        if (correctSounds != null &&
+            currentQuestionIndex - 1 < correctSounds.Length)
+        {
+            AudioClip correctSound = correctSounds[currentQuestionIndex - 1];
+            exit.gameObject.SetActive(true);
             if (correctSound != null)
             {
                 audioSource.PlayOneShot(correctSound);
@@ -187,8 +235,23 @@ public class Clock_manager : MonoBehaviour
             }
         }
 
-        currentQuestionIndex++;
-
+        // Show next answer clocks
         GenerateQuestion();
+    }
+    void DisplayQuestionText()
+    {
+        if (currentQuestionIndex >= questions.Length)
+            return;
+
+        string correctTime = questions[currentQuestionIndex];
+
+        ClockAnswer correctClock = clockAnswers.Find(
+            x => x.time == correctTime
+        );
+
+        if (correctClock != null)
+        {
+            questionText.text =  correctClock.tarina;
+        }
     }
 }
